@@ -9,16 +9,16 @@ Open Claude in VS Code, in the folder we set up on your call. Paste this in, wit
 ```
 Install the skill from this page into this folder: <link to the skill's folder>
 
-Read it first and tell me in plain words what it does. Then run it.
+Read it first and tell me in plain words what it does. Then wait for me to say go.
 ```
 
-Your AI downloads the folder into `.claude/skills` in your project. You do not need a GitHub account. If the skill does not show up when you type `/`, type `/reload-skills`.
+Your AI downloads the folder into `.claude/skills` in your project. You do not need a GitHub account. If the skill does not show up when you type `/`, type `/reload-skills`. If it still does not show, close VS Code and open it again.
 
 ## Skills
 
 | Skill | What it does |
 |---|---|
-| [website-checkup](website-checkup/) | Checks your website and Google listing and gives you a list of fixes, biggest first. If you want, your AI then fixes the site or rebuilds it and puts it live. |
+| [website-checkup](website-checkup/) | Checks your website and Google listing and gives you a list of fixes, biggest first. If you want, your AI then helps you get more Google reviews, fix the site, or build a new one and put it live. |
 
 ## Good to know
 
