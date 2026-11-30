@@ -19,15 +19,15 @@ You are checking the owner's business website and Google listing, then giving th
 
 ## Step 1: the owner's details
 
-Look for `website-checkup/profile.md` in the project folder.
+Look for `website-checkup/profile.md` at the top of the project folder (not inside `.claude`). Make the `website-checkup` folder if it is not there.
 
 - If it exists, read it. Tell the owner what it says and ask if anything changed.
 - If it does not exist, ask these one at a time, then save the answers there:
   1. What is your website address?
   2. What areas do you serve?
-  3. What would a new client type into Google to find a business like yours? Suggest 5 searches from what the site says and let the owner say yes or no to each.
+  3. What would a new client type into Google to find a business like yours? Write 5 searches from what the site says, show them in one list, and ask: "Keep all 5, or change any?"
 
-Open the website address. If it forwards to a different address, tell the owner, and check the address it ends on.
+Open the website address. If it forwards to a different address, tell the owner, and check the address it ends on. Also tell the owner if the web address and the business name on the site do not match.
 
 ## Step 2: the five checks
 
@@ -38,13 +38,13 @@ Open the website address. If it forwards to a different address, tell the owner,
 - Test the links. A link that answers 401, 403 or 429 is blocking robots. That is not a broken link. Only report a link as broken when the page is really gone (404 or 410).
 - Check that a made-up address on the site shows a real "page not found" page.
 - Read the page code itself. Text inside a code comment is not on the page, so do not report it as page text.
-- Phone view: look at the home page at a real phone width (390 pixels). A browser window made narrower than its minimum gives a false cut-off picture, so use the browser's phone mode. If you cannot see the page on a screen at all, say so and do not judge the layout.
+- Phone view: look at the home page at a real phone width (390 pixels). A browser window made narrower than its minimum gives a false cut-off picture, so use a browser tool in phone mode. If you have no browser tool, say so and skip the layout check.
 - You cannot see what Google has stored about the site from here. Say that.
 
 ### Check 2: speed on a phone
 
 - Use Google PageSpeed Insights (`https://www.googleapis.com/pagespeedonline/v5/runPagespeed`, with `strategy=mobile`).
-- Try it once with no key. If Google answers that the limit is used up (error 429), the owner needs a free key. Walk them through section 2e of `website-build-playbook.md`, one step at a time. Google changes its menu names often, so check the current steps first.
+- Try it once with no key. If Google answers error 429 (quota exceeded), the owner needs a free key. Walk them through section 2e of `website-build-playbook.md`, one step at a time. Google changes its screens often, so check that the screen matches before you give each step.
 - Until there is a key, give plain measurements (how fast the page answers, page size, the biggest files, images that are not sized for phones). Tell the owner these are not a Google score.
 
 ### Check 3: where the business shows up on Google
@@ -52,7 +52,8 @@ Open the website address. If it forwards to a different address, tell the owner,
 - The best source is the owner's own Google Search Console, because the numbers come from Google. Ask if they have it.
   - If yes: connect to it if you can. If that is hard, ask the owner to open Search Console, go to Performance, click Export, and give you the file. Report the real searches, clicks and positions.
   - If no: put "set up Google Search Console" on the fix list. It is free.
-- Then open Google Maps and run each approved search. Write down who shows up and whether the owner's business does. Maps may only show a few results. Say how many you saw.
+- Then open Google Maps with a browser tool and run each approved search. Write down who shows up and whether the owner's business does. Maps may only show a few results, and it picks them by where the map is centred. Say how many you saw, and tell the owner this is a hint, not a ranking.
+- If you have no browser tool, you cannot read Google Maps. Say so. Ask the owner to run each search on their phone and read you the first 5 names. Do the same for Check 5.
 - Google blocks most tools from its normal results. If you could not see them, say so. Do not use another source in their place.
 
 ### Check 4: the businesses that show up above the owner
@@ -67,6 +68,7 @@ Open the website address. If it forwards to a different address, tell the owner,
 - How many reviews and what rating, next to the businesses from Check 3?
 - Do the name, address and phone match the website exactly?
 - Look for a second or old listing for the same business. Two listings split the reviews.
+- A post in "From the owner" is not the description. Open the About tab, or say you did not see it.
 - If Google hides something (it often hides the review count from tools), say what it hid and ask the owner to read it to you from their phone.
 
 ## Step 3: the results
@@ -74,10 +76,10 @@ Open the website address. If it forwards to a different address, tell the owner,
 Write the results in plain English, in this order:
 
 1. A short table: each check, what you could check, and what you could not.
-2. The fixes, biggest one first. For each fix: what it is, how it costs the owner business, how long it takes, and whether you can do it or the owner has to.
+2. The fixes, biggest one first. For each fix: what it is, what it costs the owner in leads or money, how long it takes, and whether you can do it or the owner has to.
 3. The details of each check.
 
-Save it in the project folder as `website-checkup/results-YYYY-MM-DD.md` with today's date. If an older results file is there, add a short "what changed since last time" section at the top.
+Save it as `website-checkup/results-YYYY-MM-DD.md` with today's date, next to `profile.md` (at the top of the project folder, not inside `.claude`). If an older results file is there, add a short "what changed since last time" section at the top.
 
 Then tell the owner the top three fixes in a few sentences.
 
@@ -95,9 +97,9 @@ Follow `website-build-playbook.md` in this skill folder. Read its Rules (section
 
 - **Accounts.** The rebuild uses three accounts. Walk the owner through each one, one step at a time, only when you reach it:
   - Netlify, where the new site lives (playbook 2a).
-  - GoDaddy or Cloudflare, so you can point the domain at the new site (playbook 2b and 2c). Look up which company runs the domain yourself (`dig NS` on the domain). Do not ask the owner. If it is another company, walk the owner through that company's screen by hand.
+  - GoDaddy or Cloudflare, so you can point the domain at the new site (playbook 2b and 2c). Look up which company runs the domain yourself (`dig NS` on the domain; on Windows, `nslookup -type=NS` and the domain). Do not ask the owner. If it is another company, walk the owner through that company's screen by hand.
   - Replicate, for images (playbook 2d).
-- Before the owner signs up for anything, check its current price and the last 30 days of news for security problems. Tell them what you found.
+- Before the owner signs up for anything, read its pricing page and search the web for security problems with it in the last 30 days. Tell them what you found and where you read it.
 - **What the current site does.** Before you build, list what the current site does that a simple site cannot copy: listing search, booking, payments, forms that feed their client system. Tell the owner how you will keep each one. Do not plan anything that makes them cancel a tool they use.
 - **Images.** The owner's real photos come first. Use Replicate to clean up their photos or to make simple background images. Never make a fake photo of a real person, place, property or review. Tell the owner the cost before you run a batch.
 - **The domain.** Before you change anything, show the owner every record on the domain today and exactly what will change. Never touch the email records (MX, SPF, DKIM, DMARC). A wrong change there stops their email.

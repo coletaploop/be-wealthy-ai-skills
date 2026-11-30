@@ -112,7 +112,9 @@ Image rules: the owner's real photos come first. Never make a fake photo of a re
 
 Free. Without a key, Google often refuses the speed test (error 429).
 
-1. Go to console.cloud.google.com and pick the project from your Claude setup. If there isn't one, make a new project.
+The quick way: open developers.google.com/speed/docs/insights/v5/get-started and click Get a Key. Then skip to step 5. If that button is not there, do steps 1 to 4.
+
+1. Go to console.cloud.google.com and pick the Google Cloud project you already use with Claude (the one from your setup call). If you have none, click the project picker at the top, then New Project.
 
 2. Open APIs & Services, then Library. Search for PageSpeed Insights API and click Enable.
 
