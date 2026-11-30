@@ -7,7 +7,7 @@ A check-up of your business website and your Google listing, with a list of fixe
 Paste this into Claude, in your project folder:
 
 ```
-Install the skill from this page into this folder: https://github.com/coletaploop/be-wealthy-ai-skills/tree/main/website-checkup
+Install the skill from this page into this folder: <the link from your email>
 
 Read it first and tell me in plain words what it does. Then wait for me to say go.
 ```
