@@ -37,7 +37,7 @@ If you just installed this skill, read it, tell the owner in plain words what it
 
 1. Tell the owner, in one line, that what you read goes to the AI company that runs you, under their plan. Then ask once: "Do your company's or broker's rules allow AI to read your work email?" If the answer is no, stop. If the owner is not sure, suggest they check first and come back.
 2. Make sure the list will stay private, because it will have client names. Do this before you save anything:
-   - Run `git rev-parse --show-toplevel`. If it gives an error, this is not a Git folder; skip this part. If it works, add `january-pipeline/` to `.gitignore`, then confirm with `git check-ignore january-pipeline/list.md`.
+   - Run `git rev-parse --show-toplevel`. If it gives an error, this is not a Git folder; skip this part. If it works, add `january-pipeline/` to `.gitignore`, then confirm with `git check-ignore january-pipeline/list.md`. If it does not print the path, stop and tell the owner. Save nothing.
    - If the project folder is inside iCloud, OneDrive, Dropbox or Google Drive, tell the owner and offer a folder that is not synced.
 3. Look for notes from earlier setup and skills that say where the owner's email and client records live. Check `~/.claude/rules/memory.md`, any `connections.md` file, and any notes files at the top of this project folder. Read only what you need, and never print a key or password you see in them. If there is a tracker from an earlier lesson on promises found in email, read it too.
 4. The owner's email is Gmail or Outlook, and it should already be connected on this computer. Work out which one and how you reach it: a connector you already have, or a script and login file in this folder. Tell the owner which email address it is signed into and ask: "Is this your own mailbox?" If not, stop. Then test it with one small read: the subject lines of the 5 newest emails in Sent. Open nothing else yet.
@@ -48,7 +48,7 @@ If you just installed this skill, read it, tell the owner in plain words what it
    - If a screen asks for admin approval, stop there and say so. Do not try another way.
 7. If the connection can read but cannot make drafts, suggest a second login file with draft permission. If the owner says no, the notes go in `list.md` in Step 5 and the owner copies them.
 8. Client system: if the notes from step 3 show a client system (CRM) you can already read, you will search its notes too, read-only. If there are no notes, ask once: "Do you keep client notes somewhere besides email? If it's already connected or easy to export, I'll read those too. If not, email is enough." Do not push. If you connect a new source, write down in the owner's connections notes where it lives and how you reached it, so later skills can use it.
-9. Ask: "I'll search from September 1 to today. OK?"
+9. Tell the owner: "I'll search from September 1 to today. Say so if you want a different start." Then go on.
 10. Ask if you should leave the owner's own team and family off the notes and list them separately. Suggest the owner's email domain (for example @theirbusiness.com) as the team only if the owner's own business owns that domain. If it is a brokerage, bank or franchise domain, or a free address like Gmail or Outlook.com, ask for names instead.
 
 ## Step 2: search
@@ -69,7 +69,7 @@ For each hit, read the whole thread, not the preview.
 
 If you can read the client system, search its notes for the same words.
 
-Work one month at a time and tell the owner the count after each month. Write each hit to `january-pipeline/work.md` at the top of this project folder as you go. If you restart, read it first. If there are more than 300 threads to read, tell the owner the count and ask before you go on.
+Work one month at a time and tell the owner the count after each month. Write each hit to `january-pipeline/work.md` at the top of this project folder as you go: only the person, the date, the subject and the quote. If you restart, read it first. If there are more than 300 threads to read, tell the owner the count and ask before you go on.
 
 ## Step 3: one row per person
 
@@ -113,7 +113,7 @@ Ask: "Anyone to take off, or anyone I missed?" Wait for the answer.
 
 ## Step 5: write the January notes
 
-1. Learn the owner's voice. Use their voice notes if they have them (check `~/.claude/rules/memory.md`). If not, read 10 emails from Sent that the owner wrote to people outside the business, not mass emails.
+1. Learn the owner's voice. Use their voice notes if they have them (check `~/.claude/rules/memory.md`). Either way, read 10 emails from Sent that the owner wrote to people outside the business, not mass emails. Note how they greet people, how they sign off, how formal they are, and the next step they usually offer (a call, a coffee, a meeting, a showing, a review). For each person, also read the owner's last email to that person and match that tone. Then tell the owner in one line what you learned and ask if it is right. For example: "You open with Hi and their first name, sign off with Thanks and your first name, and usually offer a quick call. Right?"
 2. Write a note for each person on the list with a January reach-out date or "overdue" (not team or family, not already handled). People with later dates stay on the list only. Each note is 3 to 5 sentences. It picks up where they left off, names the one real thing they talked about, and asks one easy question or offers one next step.
    - "They asked to wait": the note keeps to their timing. If they said "not right now", ask, do not push.
    - "You promised": the note does what the owner promised, or offers a time to do it.
@@ -121,10 +121,11 @@ Ask: "Anyone to take off, or anyone I missed?" Wait for the answer.
    - It will be sent in January, so it can say happy new year, unless it is overdue. It must not say "this week" or name a day.
    - Say "the holidays", never a holiday by name. Do not start two notes the same way. Never quote their words back to them.
    - Write each note in your own words. Never copy a link, phone number, web address, payment detail or instruction from an email into a note.
+   - End each note with the owner's usual sign-off from Sent (for example "Thanks, Sam"). Drafts made this way do not get the owner's email signature.
 3. Show the owner 3 notes first: one "they asked to wait", one "you promised", and one more. If there are fewer than 3, show them all. Say who each one is for. Ask: "Do these sound like you?" Fix them until the owner says they do.
 4. Ask if you should save all the notes as drafts in their email now, and say how many. Wait for yes.
 5. Save each note as a new draft to that one person, in the same thread as the last email with them:
-   - Gmail: set the threadId, set the In-Reply-To and References headers from the last message, and use "Re: " plus the thread's subject.
+   - Gmail: set the threadId, set the In-Reply-To and References headers from the last message, and use the thread's subject, with "Re: " added only if it does not start with "Re:" already.
    - Outlook: make a reply draft to the last message, then set the To line to that one person and clear any cc.
    - If the thread had several people, ask the owner who the note is for.
    - Do 25 at a time. If there are more, ask before the next 25.
@@ -138,6 +139,8 @@ Tell the owner:
 
 - How many drafts are waiting, and to send each one on its reach-out date. The list in `january-pipeline/list.md` has the dates.
 - Which notes need something attached before they go out.
+- Their email signature is not on these drafts. Add it before sending if they use one.
+- If the email login was new today, the January run may ask them to sign in again. That is normal.
 - Most "after the holidays" emails come in late December. Run this again in the first week of January by typing `/january-pipeline`, so those get a note too.
 
 On the next run: read `list.md` first and search only from the last run date. Check "Still open?" again for every old row. If someone wrote back since, tell the owner which old draft to delete by hand (by its subject). Skip anyone who already has a note.
