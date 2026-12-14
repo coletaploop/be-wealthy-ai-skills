@@ -20,6 +20,7 @@ Your AI downloads the folder into `.claude/skills` in your project. You do not n
 |---|---|
 | [website-checkup](website-checkup/) | Checks your website and Google listing and gives you a list of fixes, biggest first. If you want, your AI then helps you get more Google reviews, fix the site, or build a new one and put it live. |
 | [january-pipeline](january-pipeline/) | Searches your email for "after the holidays": people who asked you to wait, and things you promised. Saves a January note to each person as a draft. You send them. |
+| [Call Coach](call-coach/) | Review your own sales call or coach your team. Get feedback tied to a specific moment, a suggested question and a practice exercise for your team. |
 
 ## Good to know
 
